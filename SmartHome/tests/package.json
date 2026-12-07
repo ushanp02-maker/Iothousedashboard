@@ -1,0 +1,10 @@
+{
+  "name": "smarthome-guardian-tests",
+  "private": true,
+  "scripts": {
+    "test": "node browser.cjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.65.2"
+  }
+}

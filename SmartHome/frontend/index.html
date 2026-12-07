@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1120">
+<title>SmartHome Guardian</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="#overview"><span class="brand-icon" data-icon="shield"></span><span>SmartHome<strong>Guardian</strong></span></a>
+  <nav aria-label="Dashboard">
+    <a href="#overview" data-icon="grid">Overview</a>
+    <a href="#environment" data-icon="thermometer">Environment</a>
+    <a href="#security" data-icon="lock">Security</a>
+    <a href="#history" data-icon="history">Event History</a>
+    <a href="#settings" data-icon="settings">Settings</a>
+  </nav>
+  <div class="sidebar-footer"><span class="dot"></span><span id="sidebar-mode">Simulation mode</span></div>
+</aside>
+<main>
+  <header class="topbar"><div><span class="eyebrow">SMART HOME MONITORING</span><div id="clock"></div></div><div class="top-actions"><span class="pill" id="connection"></span><button id="theme" class="icon-button" aria-label="Toggle light or dark theme" data-icon="sun"></button></div></header>
+  <div id="warning" role="alert" class="warning" hidden><span data-icon="alert"></span><div><strong>Unexpected motion detected</strong><p>The security alarm is active. Check the area when it is safe.</p></div></div>
+  <div id="feedback" role="status" hidden></div>
+  <section id="overview" class="page">
+    <section class="hero">
+      <div class="hero-copy"><span class="eyebrow"><span class="dot"></span> HOME SECURITY</span><h1>Welcome home.</h1><p>Monitor your indoor environment and manage your home security in one place.</p><span class="pill" id="overall"></span></div>
+      <svg class="hero-art" viewBox="0 0 420 220" aria-hidden="true" fill="none">
+        <defs><linearGradient id="houseGlow" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#36d8ff"/><stop offset="1" stop-color="#4b6bff"/></linearGradient><pattern id="mesh" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" stroke="#7eb3ff" stroke-opacity=".16"/></pattern></defs>
+        <path d="M0 0h420v220H0z" fill="url(#mesh)"/>
+        <g transform="translate(238 112)" stroke="#69b7ff"><circle r="101" stroke-opacity=".17"/><circle r="81" stroke-opacity=".25" stroke-dasharray="3 6"/><circle r="62" stroke-opacity=".35"/><path d="M-115 0h230M0-107v214" stroke-opacity=".19"/><circle cx="-81" r="3" fill="#66ddff"/><circle cx="72" cy="-38" r="4" fill="#66ddff"/><circle cx="42" cy="70" r="3" fill="#66ddff"/></g>
+        <path d="M194 109l44-38 44 38v51h-88z" fill="#101e43" stroke="url(#houseGlow)" stroke-width="2"/><path d="m184 114 54-47 54 47" stroke="#76dbff" stroke-width="2" stroke-linecap="round"/><path d="M238 108c7 5 12 6 17 7v10c0 10-8 16-17 20-9-4-17-10-17-20v-10c5-1 10-2 17-7z" stroke="#62d9ff" stroke-width="2"/><path d="m231 126 5 5 9-10" stroke="#62d9ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </section>
+    <div class="section-heading"><h2>Home overview</h2><span id="source-label" class="muted"></span></div>
+    <div id="metrics" class="metrics"></div>
+    <div class="dashboard-grid">
+      <article class="card chart-card"><div class="section-heading"><div><h2>Environmental trends</h2><p class="muted">Recent temperature and humidity readings</p></div><span data-icon="activity" class="tile-icon"></span></div><div id="chart"></div></article>
+      <article class="card"><div class="section-heading"><h2>Security controls</h2><span class="tile-icon" data-icon="shield"></span></div><div id="quick-controls"></div></article>
+      <article class="card"><h2>Recent events</h2><div id="recent"></div><a class="link" href="#history">View event history →</a></article>
+      <article class="card"><div class="section-heading"><h2>Telegram notifications</h2><span class="tile-icon" data-icon="send"></span></div><div id="telegram"></div></article>
+    </div>
+  </section>
+  <section id="environment" class="page" hidden><h1>Environment</h1><div class="card"><h2>Live readings</h2><div id="environment-readings"></div><div id="environment-chart"></div></div></section>
+  <section id="security" class="page" hidden><h1>Security</h1><div class="dashboard-grid"><div class="card"><h2>Alarm controls</h2><div id="security-controls"></div></div><div class="card"><h2>Sensor status</h2><div id="sensors"></div><div class="form-row" id="firmware-sim-controls" hidden><button data-command="sim-on">Simulate motion on ESP32</button><button data-command="sim-off">Clear motion</button></div></div></div></section>
+  <section id="history" class="page" hidden><h1>Event history</h1><div class="card"><h2>Security and system activity</h2><div id="event-list"></div></div></section>
+  <section id="settings" class="page" hidden>
+    <h1>Settings</h1>
+    <div class="dashboard-grid">
+      <article class="card"><h2>Data source</h2><label for="mode">Operating mode</label><select id="mode"><option value="simulation">Browser simulation</option><option value="hardware">ESP32 hardware</option></select>
+      <form id="hardware-form"><label for="host">ESP32 IP address</label><div class="form-row"><input id="host" placeholder="192.168.1.100" autocomplete="off" required><button class="primary">Connect</button></div><p class="muted">Use the ESP32 dashboard directly or connect from a local HTTP page on the same network.</p></form></article>
+      <article class="card" id="sim-settings"><h2>Simulation controls</h2><p class="muted">Readings and notifications are simulated.</p>
+      <label for="temperature">Temperature <output id="temp-value"></output></label><input type="range" id="temperature" min="0" max="50" step=".1" value="24.6">
+      <label for="humidity">Humidity <output id="humidity-value"></output></label><input type="range" id="humidity" min="0" max="100" step="1" value="58">
+      <div class="form-row"><button id="simulate-motion" class="primary">Simulate human movement</button><button id="clear-motion">Clear movement</button></div>
+      <label class="check"><input type="checkbox" id="sensor-offline"> Simulate sensor disconnection</label>
+      <label class="check"><input type="checkbox" id="esp-offline"> Simulate ESP32 disconnection</label>
+      <label for="cooldown">Notification cooldown (seconds)</label><input type="number" id="cooldown" value="60" min="1" max="3600" step="1"></article>
+    </div>
+  </section>
+</main>
+</body>
+</html>

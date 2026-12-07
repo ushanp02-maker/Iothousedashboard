@@ -1,0 +1,6 @@
+/firmware/SmartHome/config.h
+/build/
+/.arduino/
+__pycache__/
+
+/tests/node_modules/
