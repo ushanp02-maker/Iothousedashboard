@@ -48,10 +48,9 @@ const sim = {
   motion: false, dhtAvailable: true, pirAvailable: true, armed: false, alarm: false,
   buzzer: false, led: false, cooldownSeconds: 60, notification: { status: 'Ready to preview', message: '' }
 };
-const espHosted = document.documentElement.dataset.espHosted === 'true';
-let mode = preference('guardian.mode') || (espHosted ? 'hardware' : 'simulation');
+let mode = preference('guardian.mode') || 'simulation';
 let state = blankState();
-let endpoint = espHosted ? location.origin : '';
+let endpoint = '';
 let generation = 0;
 let requestInFlight = false;
 let commandInFlight = false;
@@ -344,7 +343,7 @@ function localEndpoint(value) {
       url.pathname !== '/' || url.search || url.hash ||
       !/^(?:\d{1,3}\.){3}\d{1,3}$/.test(url.hostname)) throw new Error('Enter an IPv4 address, optionally with a port.');
   if (location.protocol === 'https:' && url.protocol === 'http:') {
-    throw new Error('Open the ESP32 dashboard directly or use a local HTTP page to connect to this address.');
+    throw new Error('Open the laptop dashboard at http://127.0.0.1:8000 to connect to the ESP32.');
   }
   return url.origin;
 }
@@ -360,8 +359,8 @@ $('hardware-form').addEventListener('submit', event => {
     render();
   }
 });
-$('host').value = preference('guardian.host') || (espHosted ? location.host : '');
-if ($('host').value && !espHosted) {
+$('host').value = preference('guardian.host') || '';
+if ($('host').value) {
   try { endpoint = localEndpoint($('host').value); } catch { /* Ask for a usable address in Settings. */ }
 }
 $('mode').addEventListener('change', event => selectMode(event.target.value));

@@ -9,7 +9,6 @@
 #include <freertos/queue.h>
 #include <freertos/task.h>
 #include "config.h"
-#include "dashboard.h"
 
 constexpr uint8_t DHT_PIN = 4;
 constexpr uint8_t PIR_PIN = 27;
@@ -318,15 +317,6 @@ void preflight() {
 void configureServer() {
   const char* headers[] = {"Origin", "X-Guardian-Command", "Access-Control-Request-Private-Network"};
   server.collectHeaders(headers, sizeof(headers) / sizeof(headers[0]));
-  server.on("/", HTTP_GET, [] {
-    if (allowRequest()) server.send_P(200, "text/html; charset=utf-8", DASHBOARD_HTML);
-  });
-  server.on("/style.css", HTTP_GET, [] {
-    if (allowRequest()) server.send_P(200, "text/css; charset=utf-8", DASHBOARD_CSS);
-  });
-  server.on("/script.js", HTTP_GET, [] {
-    if (allowRequest()) server.send_P(200, "text/javascript; charset=utf-8", DASHBOARD_JS);
-  });
   server.on("/api/status", HTTP_GET, [] {
     if (allowRequest()) server.send(200, "application/json", statusJson());
   });
@@ -396,7 +386,7 @@ void updateNetwork(uint32_t now) {
   if (online != networkOnline) {
     networkOnline = online;
     if (online) {
-      Serial.print("Dashboard IP: ");
+      Serial.print("ESP32 API IP: ");
       Serial.println(WiFi.localIP());
       addEvent("Wi-Fi connected");
       configTime(0, 0, "pool.ntp.org", "time.nist.gov");

@@ -2,9 +2,9 @@
 
 SmartHome Guardian monitors indoor temperature, humidity and PIR motion. Arming the system enables a latched buzzer and warning LED when the PIR reports movement. A PIR indicates motion only. It cannot identify a person or establish whether someone entered.
 
-The HTML, CSS and JavaScript dashboard has five views, a responsive layout, two themes, rolling environmental charts and recent event history. The ESP32 serves the same dashboard from flash. The project uses no database, framework or hosted backend.
+The HTML, CSS and JavaScript dashboard has five views, a responsive layout, two themes, rolling environmental charts and recent event history. The laptop serves the dashboard as static files. The ESP32 runs the HTTP API, sensor monitoring, alarm controls and Telegram integration. The project uses no database, framework or hosted backend.
 
-## Run the browser simulation
+## Run the dashboard on your laptop
 
 From the repository root:
 
@@ -34,21 +34,15 @@ On a USB-powered DevKit, use the board’s labeled 5 V/VIN rail for the PIR if y
 
 1. In Arduino IDE Preferences, add Espressif’s Boards Manager URL, `https://espressif.github.io/arduino-esp32/package_esp32_index.json`. Install **esp32 by Espressif Systems**. Select **DOIT ESP32 DEVKIT V1** and the board’s serial port.
 2. In Library Manager install **DHT sensor library** by Adafruit and its dependency **Adafruit Unified Sensor**. WiFi, WebServer, WiFiClientSecure, HTTPClient and FreeRTOS come with the ESP32 board package.
-3. Copy `firmware/SmartHome/config.example.h` to `firmware/SmartHome/config.h`. Enter a 2.4 GHz Wi-Fi network and password. The local configuration header is ignored by Git.
+3. If you do not already have `firmware/SmartHome/config.h`, copy `firmware/SmartHome/config.example.h` to that path. Enter a 2.4 GHz Wi-Fi network and password. The local configuration header is ignored by Git.
 4. Open `firmware/SmartHome/SmartHome.ino`, verify and upload. After connecting, the serial monitor at 115200 baud displays the board’s IPv4 address.
-5. Open that address over HTTP from a device on the same network. The ESP32-hosted dashboard defaults to connecting to that board. In **Settings**, select **ESP32 hardware** if the browser is using simulation.
+5. Start the laptop dashboard using the command above. Connect the laptop to the same network as the ESP32. In **Settings**, select **ESP32 hardware**, enter the IPv4 address shown in the serial monitor and click **Connect**.
 
 For a board test without sensors, leave `FIRMWARE_SIMULATION` set to `true`. The ESP32 serves synthetic readings, and **Security** includes buttons to inject and clear motion. Both the physical output pins and Telegram sending remain disabled in this mode. To switch to live sensors, wire them, set `FIRMWARE_SIMULATION` to `false` and upload again.
 
-For standalone development, open the local HTTP frontend, switch to **ESP32 hardware**, enter the board’s IPv4 address and click **Connect**. The allowed development origin defaults to `http://127.0.0.1:8000`. Update `DASHBOARD_DEV_ORIGIN` and reflash if your development address differs. Browser mixed-content restrictions can block a connection from an HTTPS page to the ESP32’s HTTP API. Open the dashboard on the ESP32 directly in that case.
+Open the laptop dashboard at `http://127.0.0.1:8000`, the default allowed CORS origin. Use that exact address so the browser origin matches `DASHBOARD_DEV_ORIGIN` in `config.h`. If you deliberately change the dashboard origin, update that setting and reflash. Serve the dashboard over local HTTP for hardware mode because an HTTPS page can block requests to the ESP32’s HTTP API.
 
 Keep the ESP32 on a trusted LAN. The local API has no user accounts. The origin restriction and command header protect against ordinary cross-site browser requests and do not authenticate devices on the LAN. Avoid exposing port 80 to the internet.
-
-When editing the frontend, regenerate the embedded assets before uploading:
-
-```sh
-python3 SmartHome/tools/embed_dashboard.py
-```
 
 ## Telegram
 

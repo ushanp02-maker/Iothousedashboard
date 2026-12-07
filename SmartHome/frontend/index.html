@@ -50,7 +50,7 @@
     <h1>Settings</h1>
     <div class="dashboard-grid">
       <article class="card"><h2>Data source</h2><label for="mode">Operating mode</label><select id="mode"><option value="simulation">Browser simulation</option><option value="hardware">ESP32 hardware</option></select>
-      <form id="hardware-form"><label for="host">ESP32 IP address</label><div class="form-row"><input id="host" placeholder="192.168.1.100" autocomplete="off" required><button class="primary">Connect</button></div><p class="muted">Use the ESP32 dashboard directly or connect from a local HTTP page on the same network.</p></form></article>
+      <form id="hardware-form"><label for="host">ESP32 IP address</label><div class="form-row"><input id="host" placeholder="192.168.1.100" autocomplete="off" required><button class="primary">Connect</button></div><p class="muted">Connect from the laptop dashboard while the laptop and ESP32 are on the same network.</p></form></article>
       <article class="card" id="sim-settings"><h2>Simulation controls</h2><p class="muted">Readings and notifications are simulated.</p>
       <label for="temperature">Temperature <output id="temp-value"></output></label><input type="range" id="temperature" min="0" max="50" step=".1" value="24.6">
       <label for="humidity">Humidity <output id="humidity-value"></output></label><input type="range" id="humidity" min="0" max="100" step="1" value="58">
